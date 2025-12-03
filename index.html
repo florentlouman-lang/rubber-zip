@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecteur Audio Moderne</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+<div class="container">
+  <h2>🎧 Lecteur Audio Moderne</h2>
+  <button id="themeToggle">Basculer thème clair/sombre</button>
+
+  <div id="waveform" class="wave"></div>
+
+  <div class="card">
+    <h3>Contrôles</h3>
+    <div class="row">
+      <button id="playBtn">▶️ Lecture</button>
+      <button id="pauseBtn">⏸️ Pause</button>
+      <button id="stopBtn">⏹️ Stop</button>
+    </div>
+
+    <div class="slider-block">
+      <label>Vitesse : <span id="speedVal">1.00×</span></label>
+      <input id="speedSlider" type="range" min="0.25" max="4" step="0.01" value="1" />
+    </div>
+
+    <div class="slider-block">
+      <label>Hauteur : <span id="pitchVal">0 demi-ton</span></label>
+      <input id="pitchSlider" type="range" min="-12" max="12" step="1" value="0" />
+    </div>
+  </div>
+
+  <button id="addAudioBtn">➕ Ajouter un fichier audio</button>
+
+  <h3>Playlist</h3>
+  <div id="playlist" class="card"></div>
+</div>
+
+<div id="miniPlayer">
+  <button id="miniPlay">▶️</button>
+  <button id="miniPause">⏸️</button>
+</div>
+
+<div id="debugPanel">
+  <strong>DEBUG</strong>
+  <pre id="debugLog"></pre>
+</div>
+
+<script src="https://unpkg.com/wavesurfer.js"></script>
+<script src="https://unpkg.com/tone"></script>
+<script src="js/script.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+    .then(() => console.log('[PWA] Service worker actif'))
+    .catch(err => console.error('[PWA] Erreur SW', err));
+}
+</script>
+</body>
+</html>

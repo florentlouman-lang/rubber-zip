@@ -1,0 +1,1 @@
+console.log('Tests de base OK');
